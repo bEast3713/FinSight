@@ -3,7 +3,7 @@
 
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-type Row = {
+export type RevenueChartRow = {
   year: number;
   revenue: number | null;
   netIncome: number | null;
@@ -11,7 +11,7 @@ type Row = {
   forecastNetIncome?: number;
 };
 
-export function RevenueChart({ data }: { data: Row[] }) {
+export function RevenueChart({ data }: { data: RevenueChartRow[] }) {
   
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4">
