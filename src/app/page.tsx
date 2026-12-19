@@ -63,15 +63,15 @@ async function DashboardContent({ selectedCompany }: { selectedCompany: string }
       year: nextYear1,
       forecastRevenue: revenueRegression.forecast(nextYear1),
       forecastNetIncome: incomeRegression.forecast(nextYear1),
-      revenue: null as any,
-      netIncome: null as any,
+      revenue: null,
+      netIncome: null,
     },
     {
       year: nextYear2,
       forecastRevenue: revenueRegression.forecast(nextYear2),
       forecastNetIncome: incomeRegression.forecast(nextYear2),
-      revenue: null as any,
-      netIncome: null as any,
+      revenue: null,
+      netIncome: null,
     }
   );
 
