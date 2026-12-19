@@ -1,67 +1,77 @@
-# 📈 FinSight
+# FinSight
 
-FinSight is a modern, AI-powered financial analysis dashboard that helps investors and analysts quickly understand a company's financial health. Built with Next.js, it leverages the Gemini API to provide an interactive AI analyst, while visualizing key metrics using Recharts.
+AI-powered financial analysis dashboard for understanding a company's financial health at a glance.
 
-![FinSight Dashboard](https://img.shields.io/badge/Status-Active-brightgreen)
-![Next.js](https://img.shields.io/badge/Next.js-14+-black?logo=next.js)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?logo=tailwind-css)
+**Live demo:** https://fin-sight-gold-two.vercel.app
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwind-css)
 ![Google Gemini](https://img.shields.io/badge/AI-Google_Gemini-blue?logo=google)
 
-## ✨ Features
+## Features
 
-- **Multi-Company Dashboard**: Search and seamlessly switch between major tech and finance giants (Apple, Microsoft, Google, IBM, JPMorgan, etc.) to view tailored financial data.
-- **AI Financial Analyst**: Talk to the context-aware Gemini AI (`gemini-flash-lite-latest`) directly in the dashboard to ask questions about revenue trends, margins, or stock performance.
-- **Financial Forecasting**: Includes linear regression algorithms to automatically project revenue and net income for the next 2 years.
-- **Dynamic Health Score**: Computes a proprietary 0-100 company health score based on revenue growth, debt-to-equity, EPS, and stock performance, summarized in one sentence by the AI.
-- **Rich Data Visualizations**: Interactive, responsive charts built with Recharts (Revenue vs Net Income, Growth Trends, Stock Price history).
-- **Live News Feed**: Keeps you updated with the latest headlines relevant to the selected company.
+- **Multi-company dashboard** — search and switch between major companies to view tailored financial data.
+- **AI financial analyst** — a context-aware Gemini chat (`/api/chat`) that answers questions about the selected company's revenue trends, margins, and stock performance.
+- **Financial forecasting** — linear-regression projections of revenue and net income for the next two years (`src/lib/regression.ts`).
+- **Health score** — a computed 0–100 score from revenue growth (5-year CAGR), profit margin, debt-to-income, stock momentum, and EPS growth, with a per-component breakdown (`src/lib/healthScore.ts`).
+- **Charts** — interactive Recharts visualisations: revenue vs net income, growth trends, and stock-price history, using Yahoo Finance data (`yahoo-finance2`).
+- **News feed** — latest headlines relevant to the selected company.
 
-## 🛠️ Tech Stack
+## Tech stack
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Components**: Radix UI / Custom Glassmorphism UI
-- **Data Visualization**: [Recharts](https://recharts.org/)
-- **AI Integration**: Google Generative AI (Gemini API)
-- **Markdown Rendering**: `react-markdown` + `@tailwindcss/typography`
+- **Framework:** Next.js 16 (App Router) · React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4 (`@tailwindcss/typography`)
+- **Charts:** Recharts
+- **AI:** Google Gemini API (direct REST call from the `/api/chat` route)
+- **Data:** `yahoo-finance2`
+- **Markdown:** `react-markdown`
+- **Deployment:** Vercel
 
-## 🚀 Getting Started
+## Getting started
 
-### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/FinSight.git
+git clone https://github.com/bEast3713/FinSight.git
 cd FinSight
-```
-
-### 2. Install Dependencies
-```bash
 npm install
 ```
 
-### 3. Environment Variables
-Copy the example environment file and add your Google Gemini API key.
-```bash
-cp .env.example .env.local
-```
-Open `.env.local` and add your key:
+Create `.env.local` with your Gemini key:
+
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-### 4. Run the Development Server
+Then run the dev server:
+
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the dashboard.
 
-## 📂 Project Structure
+Open http://localhost:3000.
 
-- `/src/app` - Next.js App Router pages and API routes (including the `/api/chat` Gemini integration).
-- `/src/components` - Reusable UI components (Metric Cards, Charts, Chat Panel, Health Score).
-- `/src/lib` - Utility functions, regression algorithms, formatting, and mock data APIs (`yahoo.ts`).
-- `/src/types` - TypeScript interfaces for robust typing across the app.
+## Scripts
 
-## 📝 License
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm test` | Unit tests (Node test runner) |
 
-This project is open source and available under the [MIT License](LICENSE).
+## Project structure
+
+- `src/app` — App Router pages and API routes (`/api/chat` Gemini integration)
+- `src/components` — dashboard UI (metric cards, charts, chat panel, health score, news)
+- `src/lib` — regression, health-score, formatting, company data, Yahoo Finance access
+- `src/types` — shared TypeScript types
+- `tests` — unit tests for the regression and formatting logic
+
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests, and a production build on every push and pull request.
+
+Built by [Shubh Bansal](https://github.com/bEast3713).
