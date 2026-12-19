@@ -43,8 +43,8 @@ export function ChatPanel({ context, companyName }: { context: string; companyNa
 
       const data = await response.json();
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply ?? "No response generated." }]);
-    } catch (err: any) {
-      setError(err.message || "Unable to reach AI analyst right now.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Unable to reach AI analyst right now.");
     } finally {
       setLoading(false);
     }
