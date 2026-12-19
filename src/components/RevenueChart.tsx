@@ -1,18 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 type Row = {
   year: number;
-  revenue: number;
-  netIncome: number;
+  revenue: number | null;
+  netIncome: number | null;
   forecastRevenue?: number;
   forecastNetIncome?: number;
 };
 
 export function RevenueChart({ data }: { data: Row[] }) {
-  console.log("RevenueChart data:", data);
+  
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4">
       <h3 className="mb-3 text-sm font-semibold text-slate-600">Revenue & Net Income</h3>
