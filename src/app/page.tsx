@@ -10,7 +10,7 @@ import { DashboardSkeleton } from "@/components/DashboardSkeleton";
 import { DashboardError } from "@/components/DashboardError";
 import { formatBillions, formatTrillions } from "@/lib/formatters";
 
-import { RevenueChart } from "@/components/RevenueChart";
+import { RevenueChart, type RevenueChartRow } from "@/components/RevenueChart";
 import { GrowthChart } from "@/components/GrowthChart";
 import { StockChart } from "@/components/StockChart";
 import { computeHealthScore } from "@/lib/healthScore";
@@ -47,7 +47,7 @@ async function DashboardContent({ selectedCompany }: { selectedCompany: string }
   const nextYear1 = lastYear + 1;
   const nextYear2 = lastYear + 2;
 
-  const revenueChartData = revenue.map((item, index) => {
+  const revenueChartData: RevenueChartRow[] = revenue.map((item, index) => {
     const isLast = index === revenue.length - 1;
     return {
       year: item.year,
